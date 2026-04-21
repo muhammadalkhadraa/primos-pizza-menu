@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Primos American Pizza 🔥</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div id="loader">
+  <div class="loader-emoji">🔥</div>
+  <div class="loader-brand">Primos</div>
+  <div class="loader-sub">American Pizza</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- ============ FIRE CANVAS ============ -->
+<canvas id="fire-canvas"></canvas>
+
+<!-- ============ TOAST ============ -->
+<div id="toast"><span class="toast-icon"></span><span id="toast-msg"></span></div>
+
+<!-- ============ NAV ============ -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="goTo('hero')">PRIMOS</div>
+    <div class="nav-links">
+      <button class="nav-link active" id="nl-home" onclick="goTo('hero')">Home</button>
+      <button class="nav-link" id="nl-about" onclick="goTo('about')">About</button>
+      <button class="nav-link" id="nl-menu" onclick="goTo('menu')">Menu</button>
+    </div>
+    <div class="nav-right">
+      <a href="tel:19414" class="hotline-btn">
+        <i class="fas fa-phone"></i> 19414
+      </a>
+      <div class="hamburger" onclick="toggleMobileMenu()" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ MOBILE MENU ============ -->
+<div id="mobile-menu">
+  <button class="mobile-nav-link" onclick="goTo('hero');toggleMobileMenu()">🏠 Home</button>
+  <button class="mobile-nav-link" onclick="goTo('about');toggleMobileMenu()">🔥 About</button>
+  <button class="mobile-nav-link" onclick="goTo('menu');toggleMobileMenu()">🍕 Menu</button>
+  <a href="tel:19414" class="mobile-nav-link" style="color:var(--fire2)">📞 Call 19414</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <canvas id="spark-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 Wood-Fired Excellence &nbsp;·&nbsp; Est. Cairo 🔥</div>
+    <h1 class="hero-title">
+      <span class="line1">PRIMOS</span>
+      <span class="line2">American Pizza</span>
+    </h1>
+    <p class="hero-tagline">Your Favorite Cheesy American Pizza</p>
+    <div class="hero-ctas">
+      <a href="tel:19414" class="btn-fire"><span>📞 Order via Hotline</span></a>
+      <button class="btn-ghost" onclick="goTo('menu')">View Menu</button>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="goTo('about')">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="about-body">
+        <span class="section-eyebrow">Our Story</span>
+        <h2 class="section-heading">FORGED<br>IN <span class="fire-word">FIRE</span></h2>
+        <p>Every pie at Primos is an act of obsession — premium dough cold-fermented for 72 hours for <strong>better flavor</strong>, an <strong>airy texture</strong> with beautiful bubbles, and <strong>easier digestion</strong> with zero bloating. All fired at 280°C for just 10 minutes in our custom ovens. We don't do half-measures. We do legendary.</p>
+        <div class="about-stats">
+          <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">Years of Fire</div></div>
+          <div class="stat-card"><div class="stat-num">280°</div><div class="stat-label">Oven Heat</div></div>
+          <div class="stat-card"><div class="stat-num">10m</div><div class="stat-label">Ready Time</div></div>
+          <div class="stat-card"><div class="stat-num">2M+</div><div class="stat-label">Pizzas Served</div></div>
+          <div class="stat-card"><div class="stat-num">#1</div><div class="stat-label">Rated in Cairo</div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="pizza-orbit">
+          <div class="orbit-ring"></div>
+          <div class="orbit-ring"></div>
+          <div class="pizza-emoji-big">🍕</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ MENU ============ -->
+<section id="menu">
+  <div class="section-wrap">
+    <div class="menu-header">
+      <span class="section-eyebrow">What We Serve</span>
+      <h2 class="section-heading">THE <span class="fire-word">MENU</span></h2>
+      <div class="cat-bar" id="cat-bar"></div>
+    </div>
+    
+    <!-- Nashville Featured Section -->
+    <div id="featured-grid"></div>
+
+    <div class="menu-grid" id="menu-grid"></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">PRIMOS</div>
+        <div class="footer-brand-sub">American Pizza</div>
+        <p class="footer-desc">Crafting the best cheesy American pizzas since our soft opening on Tuesday, Feb 11, 2014. Celebrating 12 years of obsession and fire.</p>
+        <div class="footer-social footer-social-spaced">
+          <a href="https://www.facebook.com/primospizzame" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/primos.pizza/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Explore</div>
+        <a onclick="goTo('hero')">Home</a>
+        <a onclick="goTo('about')">Our Story</a>
+        <a onclick="goTo('menu')">Full Menu</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact Us</div>
+        <a href="tel:19414" class="footer-hotline">📞 19414</a>
+        <p style="margin-top: 15px; font-size: 11px; opacity: 0.6;">Est. Cairo, Egypt</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Primos American Pizza. Celebrating 12 Years.</span>
+      <div class="footer-fire">🔥</div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Primos American Pizza 🔥</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ===== RESET & ROOT ===== */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+:root{
+  --fire1:#FF1A00;
+  --fire2:#FF5500;
+  --fire3:#FF8C00;
+  --fire4:#FFB800;
+  --amber:#FFD700;
+  --dark:#080808;
+  --dark2:#0F0F0F;
+  --dark3:#181818;
+  --dark4:#222222;
+  --dark5:#2A2A2A;
+  --text:#F5F0E8;
+  --text2:#C8BFB0;
+  --muted:#7A7060;
+  --border:rgba(255,85,0,0.12);
+  --border-h:rgba(255,85,0,0.35);
+  --font-head:'Oswald',sans-serif;
+  --font-body:'Barlow',sans-serif;
+  --font-cond:'Barlow Condensed',sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--dark);color:var(--text);font-family:var(--font-body);overflow-x:hidden;min-height:100vh}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:rgba(255,85,0,0.25);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,85,0,0.5)}
+
+/* ===== FIRE CANVAS (fixed background) ===== */
+#fire-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;opacity:0.22;
+}
+
+/* ===== LOADER ===== */
+#loader{
+  position:fixed;inset:0;background:var(--dark);z-index:9999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity 0.6s ease;
+}
+#loader.fade-out{opacity:0;pointer-events:none}
+.loader-emoji{font-size:90px;animation:loaderPulse 0.7s ease-in-out infinite alternate}
+@keyframes loaderPulse{
+  from{transform:scale(1) rotate(-4deg);filter:drop-shadow(0 0 15px rgba(255,100,0,0.5))}
+  to{transform:scale(1.1) rotate(4deg);filter:drop-shadow(0 0 40px rgba(255,160,0,0.9))}
+}
+.loader-brand{
+  font-family:var(--font-head);font-size:44px;font-weight:700;letter-spacing:6px;
+  text-transform:uppercase;margin-top:20px;
+  background:linear-gradient(135deg,#fff 0%,var(--fire4) 35%,var(--fire2) 65%,var(--fire1) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.loader-sub{
+  font-family:var(--font-cond);font-size:13px;letter-spacing:5px;text-transform:uppercase;
+  color:var(--muted);margin-top:6px;
+}
+.loader-bar{width:220px;height:2px;background:rgba(255,85,0,0.15);border-radius:2px;margin-top:28px;overflow:hidden}
+.loader-fill{height:100%;background:linear-gradient(90deg,var(--fire1),var(--fire3),var(--amber));animation:loadFill 1.8s ease forwards}
+@keyframes loadFill{from{width:0;opacity:0.5}to{width:100%;opacity:1}}
+
+/* ===== TOAST ===== */
+#toast{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:linear-gradient(135deg,#1a1a1a,#222);
+  border:1px solid rgba(255,85,0,0.4);
+  color:var(--text);font-family:var(--font-cond);font-size:14px;letter-spacing:1.5px;
+  padding:13px 28px;border-radius:3px;z-index:8000;opacity:0;
+  transition:all 0.35s cubic-bezier(0.4,0,0.2,1);
+  white-space:nowrap;max-width:90vw;text-overflow:ellipsis;overflow:hidden;
+  box-shadow:0 8px 30px rgba(0,0,0,0.5),0 0 0 1px rgba(255,85,0,0.1);
+}
+#toast .toast-icon{margin-right:8px}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== STICKY NAV ===== */
+#main-nav{
+  position:fixed;top:0;width:100%;z-index:1000;
+  background:rgba(8,8,8,0.88);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:border-color 0.4s,box-shadow 0.4s;
+}
+#main-nav.scrolled{
+  border-bottom-color:rgba(255,85,0,0.28);
+  box-shadow:0 2px 40px rgba(255,50,0,0.1);
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;height:68px;
+}
+.nav-logo{
+  font-family:var(--font-head);font-size:24px;font-weight:700;letter-spacing:3px;
+  background:linear-gradient(135deg,var(--fire1),var(--fire2),var(--fire3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  cursor:pointer;user-select:none;
+  filter:drop-shadow(0 0 8px rgba(255,85,0,0.3));
+  transition:filter 0.2s;
+}
+.nav-logo:hover{filter:drop-shadow(0 0 16px rgba(255,85,0,0.6))}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-link{
+  font-family:var(--font-cond);font-size:13px;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--muted);cursor:pointer;
+  transition:color 0.2s;position:relative;padding:4px 0;border:none;background:none;
+}
+.nav-link::after{
+  content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;
+  background:var(--fire2);transition:width 0.2s ease;
+}
+.nav-link:hover,.nav-link.active{color:var(--fire3)}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+.nav-right{display:flex;gap:12px;align-items:center}
+.cart-btn{
+  position:relative;background:linear-gradient(135deg,var(--fire1),var(--fire2));
+  border:none;color:#fff;font-family:var(--font-cond);font-size:13px;
+  letter-spacing:2px;text-transform:uppercase;padding:10px 22px;
+  cursor:pointer;border-radius:2px;
+  transition:transform 0.2s,box-shadow 0.2s;
+  display:flex;align-items:center;gap:8px;
+}
+.cart-btn:hover{transform:translateY(-1px);box-shadow:0 6px 25px rgba(255,50,0,0.4)}
+.cart-btn:active{transform:scale(0.97)}
+.cart-count{
+  background:var(--amber);color:#000;font-size:10px;font-weight:700;
+  width:18px;height:18px;border-radius:50%;display:none;align-items:center;
+  justify-content:center;font-family:var(--font-body);line-height:1;
+}
+.cart-count.visible{display:flex}
+.admin-link{
+  font-family:var(--font-cond);font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,140,0,0.6);cursor:pointer;border:none;background:none;
+  transition:color 0.2s;padding:4px;
+}
+.admin-link:hover{color:var(--fire3)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;border:none;background:none;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--muted);transition:all 0.3s}
+
+/* ===== HERO ===== */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding-top:68px;
+}
+.hero-glow{
+  position:absolute;bottom:-10%;left:50%;transform:translateX(-50%);
+  width:900px;height:500px;
+  background:radial-gradient(ellipse at 50% 100%,rgba(255,60,0,0.28) 0%,rgba(255,100,0,0.1) 40%,transparent 70%);
+  pointer-events:none;
+}
+#spark-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:900px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-cond);font-size:11px;letter-spacing:5px;text-transform:uppercase;
+  color:var(--fire3);border:1px solid rgba(255,140,0,0.3);
+  padding:7px 20px;border-radius:2px;margin-bottom:32px;
+  animation:fadeUp 0.8s ease both;
+  background:rgba(255,85,0,0.05);
+}
+.hero-title{
+  font-family:var(--font-head);
+  font-size:clamp(58px,10vw,130px);
+  font-weight:700;line-height:0.88;
+  text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:10px;
+  animation:fadeUp 0.8s ease 0.12s both;
+}
+.hero-title .line1{
+  background:linear-gradient(135deg,#fff 5%,var(--fire4) 40%,var(--fire3) 60%,var(--fire2) 80%,var(--fire1) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 40px rgba(255,100,0,0.35));
+  display:block;
+}
+.hero-title .line2{
+  display:block;
+  font-size:0.46em;letter-spacing:8px;font-weight:400;
+  color:rgba(245,240,232,0.65);margin-top:8px;
+}
+.hero-tagline{
+  font-family:var(--font-cond);font-size:clamp(14px,2.2vw,20px);
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--muted);margin:28px 0 52px;
+  animation:fadeUp 0.8s ease 0.24s both;
+}
+.hero-ctas{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp 0.8s ease 0.36s both;
+}
+.btn-fire{
+  background:linear-gradient(135deg,var(--fire1),var(--fire2));
+  border:none;color:#fff;font-family:var(--font-cond);
+  font-size:14px;letter-spacing:2.5px;text-transform:uppercase;
+  padding:17px 44px;cursor:pointer;border-radius:2px;
+  transition:transform 0.25s,box-shadow 0.25s;
+  position:relative;overflow:hidden;
+}
+.btn-fire::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--fire2),var(--fire4));
+  opacity:0;transition:opacity 0.25s;
+}
+.btn-fire:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(255,50,0,0.45)}
+.btn-fire:hover::before{opacity:1}
+.btn-fire:active{transform:scale(0.97)}
+.btn-fire span{position:relative;z-index:1}
+.btn-ghost{
+  background:transparent;border:1px solid rgba(245,240,232,0.2);
+  color:var(--text2);font-family:var(--font-cond);
+  font-size:14px;letter-spacing:2.5px;text-transform:uppercase;
+  padding:17px 44px;cursor:pointer;border-radius:2px;
+  transition:all 0.25s;
+}
+.btn-ghost:hover{border-color:var(--fire3);color:var(--fire3);box-shadow:0 0 25px rgba(255,100,0,0.12)}
+.hero-scroll{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  animation:fadeUp 1s ease 0.8s both;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  cursor:pointer;opacity:0.5;transition:opacity 0.2s;
+}
+.hero-scroll:hover{opacity:1}
+.hero-scroll span{font-family:var(--font-cond);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.scroll-arrow{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,85,0,0.8),transparent);animation:scrollBounce 1.5s ease-in-out infinite}
+@keyframes scrollBounce{0%,100%{transform:scaleY(1);opacity:0.5}50%{transform:scaleY(1.3);opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== SECTION COMMON ===== */
+.section-wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.section-eyebrow{
+  font-family:var(--font-cond);font-size:11px;letter-spacing:5px;
+  text-transform:uppercase;color:var(--fire3);margin-bottom:14px;display:block;
+}
+.section-heading{
+  font-family:var(--font-head);font-size:clamp(38px,5vw,68px);
+  font-weight:700;text-transform:uppercase;line-height:0.94;letter-spacing:1px;
+}
+.fire-word{
+  background:linear-gradient(135deg,var(--fire1) 0%,var(--fire2) 45%,var(--fire3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+/* ===== ABOUT ===== */
+#about{
+  position:relative;z-index:1;
+  padding:120px 0;background:var(--dark2);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.about-body p{
+  color:var(--text2);line-height:1.82;font-size:15px;
+  margin-top:22px;max-width:480px;
+}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.stat-card{
+  background:var(--dark3);border:1px solid var(--border);
+  padding:24px 22px;border-radius:2px;
+  transition:border-color 0.3s,transform 0.3s;cursor:default;
+}
+.stat-card:hover{border-color:var(--border-h);transform:translateY(-3px)}
+.stat-num{
+  font-family:var(--font-head);font-size:52px;font-weight:700;
+  background:linear-gradient(135deg,var(--fire2),var(--fire4));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;
+}
+.stat-label{
+  font-family:var(--font-cond);font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--muted);margin-top:6px;
+}
+.about-visual{display:flex;align-items:center;justify-content:center;position:relative}
+.pizza-orbit{
+  width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle at center,rgba(255,80,0,0.2) 0%,rgba(255,50,0,0.08) 50%,transparent 70%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;animation:orbit 4s ease-in-out infinite;
+}
+@keyframes orbit{0%,100%{transform:scale(1);filter:drop-shadow(0 0 30px rgba(255,80,0,0.35))}50%{transform:scale(1.04);filter:drop-shadow(0 0 60px rgba(255,120,0,0.6))}}
+.pizza-emoji-big{font-size:180px;line-height:1}
+.orbit-ring{
+  position:absolute;border:1px solid rgba(255,85,0,0.15);border-radius:50%;
+  animation:spinRing 20s linear infinite;
+}
+.orbit-ring:nth-child(1){width:340px;height:340px}
+.orbit-ring:nth-child(2){width:420px;height:420px;animation-direction:reverse;animation-duration:15s;border-color:rgba(255,140,0,0.08)}
+@keyframes spinRing{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ===== MENU ===== */
+#menu{position:relative;z-index:1;padding:120px 0}
+.menu-header{text-align:center;margin-bottom:56px}
+.cat-bar{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:36px;
+}
+.cat-btn{
+  background:transparent;border:1px solid rgba(255,85,0,0.18);
+  color:var(--muted);font-family:var(--font-cond);font-size:13px;
+  letter-spacing:2px;text-transform:uppercase;padding:11px 26px;
+  cursor:pointer;border-radius:2px;transition:all 0.2s;
+}
+.cat-btn:hover{border-color:var(--border-h);color:var(--text2)}
+.cat-btn.active{
+  background:linear-gradient(135deg,var(--fire1),var(--fire2));
+  color:#fff;border-color:transparent;
+  box-shadow:0 4px 22px rgba(255,50,0,0.3);
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:24px;margin-top:44px;
+}
+.menu-card{
+  background:var(--dark3);
+  border:1px solid rgba(255,255,255,0.055);
+  border-radius:3px;overflow:hidden;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+}
+.menu-card:hover{
+  border-color:rgba(255,85,0,0.32);
+  transform:translateY(-5px);
+  box-shadow:0 24px 60px rgba(255,40,0,0.13);
+}
+.menu-card-img{
+  height:200px;background:var(--dark4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:88px;position:relative;overflow:hidden;
+}
+.menu-card-img::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:70px;
+  background:linear-gradient(transparent,var(--dark3));
+}
+.menu-card-img-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 80%,rgba(255,60,0,0.18),transparent 70%);
+  opacity:0;transition:opacity 0.3s;pointer-events:none;
+}
+.menu-card:hover .menu-card-img-glow{opacity:1}
+.menu-card-body{padding:22px}
+.menu-card-name{
+  font-family:var(--font-head);font-size:21px;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;
+}
+.menu-card-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:18px;min-height:42px}
+.size-picker{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.size-btn{
+  background:rgba(255,85,0,0.07);border:1px solid rgba(255,85,0,0.18);
+  color:var(--muted);font-family:var(--font-cond);font-size:12px;
+  letter-spacing:1.5px;padding:6px 12px;border-radius:2px;
+  cursor:pointer;transition:all 0.18s;white-space:nowrap;
+}
+.size-btn:hover{border-color:rgba(255,85,0,0.5);color:var(--fire3)}
+.size-btn.selected{background:rgba(255,85,0,0.18);border-color:var(--fire2);color:var(--fire3)}
+.add-to-cart-btn{
+  width:100%;background:linear-gradient(135deg,var(--fire1),var(--fire2));
+  border:none;color:#fff;font-family:var(--font-cond);font-size:13px;
+  letter-spacing:2px;text-transform:uppercase;padding:13px;
+  cursor:pointer;border-radius:2px;transition:all 0.22s;
+  position:relative;overflow:hidden;
+}
+.add-to-cart-btn::after{
+  content:'';position:absolute;inset:0;background:rgba(255,255,255,0.1);
+  transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
+}
+.add-to-cart-btn:hover{box-shadow:0 6px 25px rgba(255,50,0,0.4)}
+.add-to-cart-btn:hover::after{transform:scaleX(1)}
+.add-to-cart-btn:active{transform:scale(0.98)}
+.add-to-cart-btn.added{background:linear-gradient(135deg,#1a5c1a,#2d8c2d)}
+
+/* ===== SPECIALS BANNER ===== */
+.specials-banner{
+  background:linear-gradient(135deg,#0f0600,#180800,#0f0600);
+  border-top:1px solid rgba(255,85,0,0.2);
+  border-bottom:1px solid rgba(255,85,0,0.2);
+  padding:60px 0;margin:0 0 0 0;position:relative;z-index:1;overflow:hidden;
+}
+.specials-inner{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:60px}
+.specials-text{flex:1}
+.specials-deal{
+  font-family:var(--font-head);font-size:clamp(32px,4vw,54px);font-weight:700;
+  text-transform:uppercase;letter-spacing:1px;line-height:1;
+  background:linear-gradient(135deg,var(--fire4),var(--fire3),var(--fire2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.specials-desc{font-size:14px;color:var(--muted);margin-top:12px;max-width:380px;line-height:1.7}
+
+/* ===== FOOTER ===== */
+#site-footer{
+  background:var(--dark2);border-top:1px solid var(--border);
+  padding:80px 0 40px;position:relative;z-index:1;
+}
+.footer-inner{max-width:1280px;margin:0 auto;padding:0 32px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.footer-brand-name{
+  font-family:var(--font-head);font-size:32px;font-weight:700;letter-spacing:3px;
+  background:linear-gradient(135deg,var(--fire1),var(--fire2),var(--fire3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.footer-brand-sub{font-family:var(--font-cond);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.footer-desc{font-size:13px;color:var(--muted);line-height:1.8;margin-top:18px;max-width:280px}
+.footer-col-title{font-family:var(--font-cond);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--fire3);margin-bottom:20px}
+.footer-col a,.footer-col p{display:block;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:10px;cursor:pointer;transition:color 0.2s}
+.footer-col a:hover{color:var(--fire3)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.05);padding-top:28px;display:flex;align-items:center;justify-content:space-between}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.2);font-family:var(--font-cond);letter-spacing:1px}
+.footer-fire{font-size:20px;animation:loaderPulse 1.5s ease-in-out infinite alternate}
+
+/* ===== CART OVERLAY & PANEL ===== */
+#cart-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.65);
+  z-index:2000;opacity:0;pointer-events:none;
+  transition:opacity 0.3s;backdrop-filter:blur(6px);
+}
+#cart-overlay.open{opacity:1;pointer-events:all}
+#cart-panel{
+  position:fixed;right:0;top:0;bottom:0;
+  width:min(440px,100vw);
+  background:var(--dark2);
+  border-left:1px solid rgba(255,85,0,0.18);
+  transform:translateX(100%);
+  transition:transform 0.36s cubic-bezier(0.4,0,0.2,1);
+  display:flex;flex-direction:column;z-index:2001;
+}
+#cart-panel.open{transform:translateX(0)}
+.cart-head{
+  padding:24px 24px;
+  border-bottom:1px solid rgba(255,85,0,0.12);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.cart-head-title{font-family:var(--font-head);font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.cart-head-count{font-family:var(--font-cond);font-size:12px;letter-spacing:2px;color:var(--muted)}
+.icon-btn{
+  background:none;border:1px solid rgba(255,255,255,0.1);color:var(--text2);
+  width:36px;height:36px;cursor:pointer;border-radius:2px;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;flex-shrink:0;
+}
+.icon-btn:hover{border-color:var(--fire2);color:var(--fire2)}
+.cart-body{flex:1;overflow-y:auto;padding:16px}
+.cart-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;padding:60px 24px;text-align:center;
+}
+.cart-empty-icon{font-size:72px;opacity:0.25;margin-bottom:20px}
+.cart-empty-label{font-family:var(--font-cond);font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.cart-empty-hint{font-size:13px;color:rgba(122,112,96,0.6);margin-top:8px}
+.cart-item{
+  background:var(--dark3);border:1px solid rgba(255,255,255,0.05);
+  border-radius:3px;padding:16px;margin-bottom:10px;
+  display:flex;gap:12px;align-items:flex-start;
+  animation:slideIn 0.3s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+.ci-emoji{font-size:38px;width:52px;text-align:center;flex-shrink:0;line-height:1.2}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-family:var(--font-cond);font-size:15px;font-weight:600;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-meta{font-size:12px;color:var(--muted);margin-top:2px;letter-spacing:0.5px}
+.ci-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.ci-price{font-family:var(--font-head);font-size:19px;color:var(--fire3);line-height:1}
+.qty-row{display:flex;align-items:center;gap:6px}
+.qty-btn{
+  background:rgba(255,85,0,0.12);border:1px solid rgba(255,85,0,0.22);
+  color:var(--text);width:28px;height:28px;border-radius:2px;cursor:pointer;
+  font-size:16px;display:flex;align-items:center;justify-content:center;
+  transition:all 0.18s;line-height:1;
+}
+.qty-btn:hover{background:rgba(255,85,0,0.28);border-color:var(--fire2)}
+.qty-num{font-family:var(--font-cond);font-size:16px;font-weight:600;min-width:22px;text-align:center}
+.remove-btn{background:none;border:none;color:rgba(255,85,0,0.35);cursor:pointer;font-size:16px;padding:2px;transition:color 0.2s;line-height:1}
+.remove-btn:hover{color:var(--fire1)}
+.cart-foot{padding:20px 24px;border-top:1px solid rgba(255,85,0,0.12);flex-shrink:0}
+.cart-subtotal{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.cart-subtotal-label{font-family:var(--font-cond);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.cart-total-val{
+  font-family:var(--font-head);font-size:30px;
+  background:linear-gradient(135deg,var(--fire2),var(--fire4));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.cart-hint{font-size:12px;color:var(--muted);margin-bottom:16px}
+.btn-full{width:100%}
+
+/* ===== CHECKOUT MODAL ===== */
+#checkout-modal{
+  position:fixed;inset:0;background:rgba(0,0,0,0.88);
+  z-index:3000;display:none;align-items:flex-start;justify-content:center;
+  padding:60px 20px 40px;overflow-y:auto;backdrop-filter:blur(10px);
+}
+#checkout-modal.open{display:flex}
+.checkout-box{
+  background:var(--dark2);border:1px solid rgba(255,85,0,0.22);
+  border-radius:4px;width:100%;max-width:580px;padding:44px;
+  position:relative;margin:auto;
+  box-shadow:0 40px 100px rgba(0,0,0,0.6),0 0 0 1px rgba(255,85,0,0.08);
+}
+.checkout-close{position:absolute;top:20px;right:20px}
+.checkout-head{margin-bottom:36px}
+.checkout-title{font-family:var(--font-head);font-size:34px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.checkout-sub{font-size:13px;color:var(--muted);margin-top:6px;letter-spacing:0.5px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:18px}
+.form-label{
+  font-family:var(--font-cond);font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px;
+}
+.form-input,.form-select{
+  width:100%;background:var(--dark3);
+  border:1px solid rgba(255,255,255,0.09);
+  color:var(--text);font-family:var(--font-body);font-size:15px;
+  padding:13px 16px;border-radius:2px;outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+  -webkit-appearance:none;
+}
+.form-input:focus,.form-select:focus{
+  border-color:rgba(255,85,0,0.5);
+  box-shadow:0 0 0 3px rgba(255,85,0,0.09);
+}
+.form-input::placeholder{color:rgba(255,255,255,0.18)}
+textarea.form-input{resize:vertical;min-height:82px}
+.form-input.err{border-color:rgba(255,40,40,0.6)}
+.payment-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pay-opt{
+  background:var(--dark3);border:1px solid rgba(255,255,255,0.08);
+  color:var(--muted);font-family:var(--font-cond);font-size:13px;
+  letter-spacing:1.5px;padding:15px 12px;border-radius:2px;cursor:pointer;
+  text-align:center;transition:all 0.2s;text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.pay-opt .pay-icon{font-size:22px}
+.pay-opt:hover{border-color:var(--border-h);color:var(--text2)}
+.pay-opt.active{border-color:var(--fire2);color:var(--fire3);background:rgba(255,85,0,0.08)}
+.checkout-divider{
+  border:none;border-top:1px solid rgba(255,255,255,0.07);
+  margin:28px 0;
+}
+.order-summary-box{
+  background:var(--dark3);border:1px solid rgba(255,255,255,0.06);
+  border-radius:3px;padding:20px;margin-bottom:24px;
+}
+.osb-title{font-family:var(--font-cond);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.osb-row{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;font-size:13px}
+.osb-row:last-child{
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding-top:14px;margin-top:8px;
+}
+.osb-row:last-child .osb-label{font-family:var(--font-cond);font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--text2)}
+.osb-row:last-child .osb-val{font-family:var(--font-head);font-size:22px;color:var(--fire3)}
+.osb-label{color:var(--muted)}
+.osb-val{color:var(--text2)}
+
+/* ===== SUCCESS SCREEN ===== */
+#success-screen{
+  position:fixed;inset:0;background:var(--dark);z-index:5000;
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:40px;
+}
+#success-screen.open{display:flex}
+.success-burst{font-size:100px;animation:burst 0.6s ease both}
+@keyframes burst{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
+.success-title{
+  font-family:var(--font-head);font-size:clamp(40px,7vw,72px);font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;margin:20px 0 10px;
+  background:linear-gradient(135deg,var(--fire1),var(--fire2),var(--fire4));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:fadeUp 0.6s ease 0.2s both;
+}
+.success-sub{font-size:16px;color:var(--muted);animation:fadeUp 0.6s ease 0.35s both;margin-bottom:8px}
+.success-eta{
+  font-family:var(--font-cond);font-size:13px;letter-spacing:3px;
+  color:var(--fire2);animation:fadeUp 0.6s ease 0.45s both;margin-bottom:40px;
+  text-transform:uppercase;
+}
+.success-id{font-family:var(--font-head);font-size:28px;color:rgba(255,255,255,0.2);margin-bottom:6px}
+
+/* ===== ADMIN PANEL ===== */
+#admin-panel{
+  position:fixed;inset:0;background:var(--dark);
+  z-index:4000;overflow-y:auto;display:none;
+}
+#admin-panel.open{display:block}
+.admin-topbar{
+  background:var(--dark2);border-bottom:1px solid rgba(255,85,0,0.2);
+  padding:0 32px;display:flex;align-items:center;justify-content:space-between;
+  height:64px;position:sticky;top:0;z-index:10;
+}
+.admin-brand{
+  font-family:var(--font-head);font-size:22px;letter-spacing:2px;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--fire1),var(--fire3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.admin-badge{
+  font-family:var(--font-cond);font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--fire2);
+  border:1px solid rgba(255,85,0,0.3);padding:4px 10px;border-radius:2px;
+  display:flex;align-items:center;gap:6px;
+}
+.live-dot{
+  width:6px;height:6px;background:var(--fire2);border-radius:50%;
+  animation:livePulse 1.2s ease-in-out infinite;
+}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.3;transform:scale(0.7)}}
+.admin-body{max-width:1200px;margin:40px auto;padding:0 32px 60px}
+.admin-stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:44px}
+.admin-stat{
+  background:var(--dark3);border:1px solid var(--border);
+  border-radius:3px;padding:22px;
+}
+.admin-stat-num{
+  font-family:var(--font-head);font-size:40px;font-weight:700;
+  background:linear-gradient(135deg,var(--fire2),var(--fire4));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;
+}
+.admin-stat-lbl{
+  font-family:var(--font-cond);font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--muted);margin-top:6px;
+}
+.orders-section-title{
+  font-family:var(--font-cond);font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:18px;
+}
+.orders-wrap{overflow-x:auto;border-radius:3px;border:1px solid rgba(255,255,255,0.05)}
+.orders-table{width:100%;border-collapse:collapse;min-width:700px}
+.orders-table thead tr{background:var(--dark3)}
+.orders-table th{
+  font-family:var(--font-cond);font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--muted);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  padding:12px 16px;text-align:left;white-space:nowrap;
+}
+.orders-table td{
+  padding:16px;border-bottom:1px solid rgba(255,255,255,0.04);
+  font-size:13px;vertical-align:top;
+}
+.orders-table tbody tr:hover td{background:rgba(255,85,0,0.03)}
+.orders-table tbody tr:last-child td{border-bottom:none}
+.order-num{font-family:var(--font-head);font-size:18px;color:var(--fire2);line-height:1}
+.order-badge{
+  display:inline-block;font-family:var(--font-cond);font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:2px;
+  background:rgba(255,85,0,0.12);color:var(--fire2);border:1px solid rgba(255,85,0,0.22);
+}
+.order-badge.delivered{background:rgba(0,180,0,0.1);color:#5ecf5e;border-color:rgba(0,180,0,0.25)}
+.order-badge.preparing{background:rgba(255,180,0,0.1);color:var(--fire4);border-color:rgba(255,180,0,0.25)}
+.no-orders-msg{
+  text-align:center;padding:80px 24px;color:var(--muted);
+  font-family:var(--font-cond);letter-spacing:2px;text-transform:uppercase;font-size:14px;
+}
+.no-orders-msg .no-icon{font-size:48px;display:block;margin-bottom:16px;opacity:0.25}
+.new-order-row{animation:newOrderFlash 2s ease}
+@keyframes newOrderFlash{0%,25%{background:rgba(255,85,0,0.12)}100%{background:transparent}}
+.status-select{
+  background:var(--dark4);border:1px solid rgba(255,85,0,0.2);color:var(--text2);
+  font-family:var(--font-cond);font-size:11px;letter-spacing:1px;
+  padding:6px 10px;border-radius:2px;cursor:pointer;outline:none;
+}
+
+/* ===== MOBILE NAV ===== */
+#mobile-menu{
+  display:none;position:fixed;top:68px;left:0;right:0;
+  background:rgba(8,8,8,0.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);z-index:999;
+  flex-direction:column;padding:16px 24px 24px;
+}
+#mobile-menu.open{display:flex}
+.mobile-nav-link{
+  font-family:var(--font-cond);font-size:15px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05);
+  cursor:pointer;border:none;background:none;text-align:left;width:100%;
+  transition:color 0.2s;
+}
+.mobile-nav-link:hover{color:var(--fire3)}
+.mobile-nav-link:last-child{border-bottom:none}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr;gap:60px}
+  .about-visual{display:none}
+  .footer-top{grid-template-columns:1fr}
+  .specials-inner{flex-direction:column;gap:30px}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .form-row{grid-template-columns:1fr}
+  .checkout-box{padding:28px 22px}
+  .admin-body{padding:0 16px 60px}
+  .nav-inner{padding:0 20px}
+  .section-wrap{padding:0 20px}
+}
+@media(max-width:480px){
+  .menu-grid{grid-template-columns:1fr}
+  .hero-ctas{flex-direction:column;align-items:center}
+  .btn-fire,.btn-ghost{width:100%;max-width:320px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div id="loader">
+  <div class="loader-emoji">🔥</div>
+  <div class="loader-brand">Primos</div>
+  <div class="loader-sub">American Pizza</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- ============ FIRE CANVAS ============ -->
+<canvas id="fire-canvas"></canvas>
+
+<!-- ============ TOAST ============ -->
+<div id="toast"><span class="toast-icon"></span><span id="toast-msg"></span></div>
+
+<!-- ============ NAV ============ -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="goTo('hero')">PRIMOS</div>
+    <div class="nav-links">
+      <button class="nav-link active" id="nl-home" onclick="goTo('hero')">Home</button>
+      <button class="nav-link" id="nl-about" onclick="goTo('about')">About</button>
+      <button class="nav-link" id="nl-menu" onclick="goTo('menu')">Menu</button>
+      <button class="admin-link" onclick="openAdmin()">Admin ⚙</button>
+    </div>
+    <div class="nav-right">
+      <button class="cart-btn" onclick="toggleCart(true)">
+        <span>🛒</span><span>Cart</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <div class="hamburger" onclick="toggleMobileMenu()" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ MOBILE MENU ============ -->
+<div id="mobile-menu">
+  <button class="mobile-nav-link" onclick="goTo('hero');toggleMobileMenu()">🏠 Home</button>
+  <button class="mobile-nav-link" onclick="goTo('about');toggleMobileMenu()">🔥 About</button>
+  <button class="mobile-nav-link" onclick="goTo('menu');toggleMobileMenu()">🍕 Menu</button>
+  <button class="mobile-nav-link" onclick="openAdmin();toggleMobileMenu()">⚙ Admin Panel</button>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <canvas id="spark-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 Wood-Fired Since 1987 &nbsp;·&nbsp; Est. Cairo 🔥</div>
+    <h1 class="hero-title">
+      <span class="line1">PRIMOS</span>
+      <span class="line2">American Pizza</span>
+    </h1>
+    <p class="hero-tagline">Born in the flames. Built for the bold.</p>
+    <div class="hero-ctas">
+      <button class="btn-fire" onclick="goTo('menu')"><span>🍕 Order Now</span></button>
+      <button class="btn-ghost" onclick="goTo('menu')">View Menu</button>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="goTo('about')">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="about-body">
+        <span class="section-eyebrow">Our Story</span>
+        <h2 class="section-heading">FORGED<br>IN <span class="fire-word">FIRE</span></h2>
+        <p>Every pie at Primos is an act of obsession — premium dough cold-fermented for 72 hours, sauce slow-simmered with San Marzano tomatoes, and fired at 900°F in our custom stone ovens. We don't do half-measures. We don't do shortcuts. We do legendary.</p>
+        <div class="about-stats">
+          <div class="stat-card"><div class="stat-num">37</div><div class="stat-label">Years of Fire</div></div>
+          <div class="stat-card"><div class="stat-num">900°</div><div class="stat-label">Oven Heat</div></div>
+          <div class="stat-card"><div class="stat-num">2M+</div><div class="stat-label">Pizzas Served</div></div>
+          <div class="stat-card"><div class="stat-num">#1</div><div class="stat-label">Rated in Cairo</div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="pizza-orbit">
+          <div class="orbit-ring"></div>
+          <div class="orbit-ring"></div>
+          <div class="pizza-emoji-big">🍕</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPECIALS BANNER ============ -->
+<div class="specials-banner">
+  <div class="specials-inner section-wrap">
+    <div class="specials-text">
+      <span class="section-eyebrow">Limited Time</span>
+      <div class="specials-deal">BUY 2 PIZZAS<br>GET FREE SIDES</div>
+      <p class="specials-desc">Order any two large pizzas and we'll fire up a basket of Volcano Fries and Garlic Knots on the house. Every. Single. Time.</p>
+    </div>
+    <div>
+      <button class="btn-fire" onclick="goTo('menu')"><span>🔥 Claim the Deal</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MENU ============ -->
+<section id="menu">
+  <div class="section-wrap">
+    <div class="menu-header">
+      <span class="section-eyebrow">What We Serve</span>
+      <h2 class="section-heading">THE <span class="fire-word">MENU</span></h2>
+      <div class="cat-bar" id="cat-bar"></div>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">PRIMOS</div>
+        <div class="footer-brand-sub">American Pizza</div>
+        <p class="footer-desc">Premium wood-fired pizza crafted with obsession. Every slice tells a story forged in fire and perfected over 37 years.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Explore</div>
+        <a onclick="goTo('hero')">Home</a>
+        <a onclick="goTo('about')">Our Story</a>
+        <a onclick="goTo('menu')">Full Menu</a>
+        <a onclick="openAdmin()">Admin</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Hours</div>
+        <p>Mon–Thu: 11am – 11pm</p>
+        <p>Fri–Sat: 11am – 1am</p>
+        <p>Sunday: 12pm – 10pm</p>
+        <p style="margin-top:12px;color:var(--fire2)">📞 +20 100 555 7777</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2024 Primos American Pizza. All rights reserved.</span>
+      <div class="footer-fire">🔥</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART ============ -->
+<div id="cart-overlay" onclick="toggleCart(false)"></div>
+<div id="cart-panel">
+  <div class="cart-head">
+    <div>
+      <div class="cart-head-title">Your Order</div>
+      <div class="cart-head-count" id="cart-head-count">0 items</div>
+    </div>
+    <button class="icon-btn" onclick="toggleCart(false)" title="Close">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-foot" id="cart-foot" style="display:none">
+    <div class="cart-subtotal">
+      <span class="cart-subtotal-label">Total</span>
+      <span class="cart-total-val" id="cart-total">$0.00</span>
+    </div>
+    <p class="cart-hint">Free delivery on orders over $25 🔥</p>
+    <button class="btn-fire btn-full" onclick="openCheckout()"><span>🔥 Proceed to Checkout</span></button>
+  </div>
+</div>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div id="checkout-modal">
+  <div class="checkout-box">
+    <button class="icon-btn checkout-close" onclick="closeCheckout()" title="Close">✕</button>
+    <div class="checkout-head">
+      <h2 class="checkout-title">Checkout</h2>
+      <p class="checkout-sub">Fill in your details — your fire is almost on its way.</p>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" id="f-name" type="text" placeholder="Ahmed Hassan" autocomplete="name"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input class="form-input" id="f-phone" type="tel" placeholder="+20 100 000 0000" autocomplete="tel"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Street Address</label>
+      <input class="form-input" id="f-street" type="text" placeholder="123 El Tahrir Street" autocomplete="address-line1"/>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Building / Apt</label>
+        <input class="form-input" id="f-apt" type="text" placeholder="Building 5, Floor 3, Apt 12"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">City / District</label>
+        <input class="form-input" id="f-city" type="text" placeholder="Maadi, Cairo"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Order Notes (optional)</label>
+      <textarea class="form-input" id="f-notes" placeholder="Extra napkins, ring doorbell twice..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Payment Method</label>
+      <div class="payment-grid">
+        <div class="pay-opt active" id="pay-cod" onclick="selectPayment('cod')">
+          <span class="pay-icon">💵</span>Cash on Delivery
+        </div>
+        <div class="pay-opt" id="pay-card" onclick="selectPayment('card')">
+          <span class="pay-icon">💳</span>Online (Coming Soon)
+        </div>
+      </div>
+    </div>
+
+    <hr class="checkout-divider"/>
+
+    <div class="order-summary-box">
+      <div class="osb-title">Order Summary</div>
+      <div id="osb-items"></div>
+    </div>
+
+    <button class="btn-fire btn-full" style="font-size:16px;padding:18px" onclick="placeOrder()">
+      <span>🔥 Place Order</span>
+    </button>
+  </div>
+</div>
+
+<!-- ============ SUCCESS SCREEN ============ -->
+<div id="success-screen">
+  <div class="success-burst">🎉</div>
+  <h2 class="success-title">Order Placed!</h2>
+  <p class="success-sub">Your fire is on its way, amigo 🔥</p>
+  <p class="success-eta" id="success-eta">Estimated delivery: 35–45 minutes</p>
+  <div class="success-id" id="success-id"></div>
+  <button class="btn-fire" onclick="closeSuccess()"><span>← Back to Menu</span></button>
+</div>
+
+<!-- ============ ADMIN PANEL ============ -->
+<div id="admin-panel">
+  <div class="admin-topbar">
+    <span class="admin-brand">🔥 Primos Admin</span>
+    <div style="display:flex;align-items:center;gap:16px">
+      <div class="admin-badge"><div class="live-dot"></div> Live Orders</div>
+      <button class="icon-btn" onclick="closeAdmin()" title="Close">✕</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-stats-grid" id="admin-stats"></div>
+    <div class="orders-section-title">All Orders</div>
+    <div class="orders-wrap">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Order #</th>
+            <th>Customer</th>
+            <th>Contact &amp; Address</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Payment</th>
+            <th>Status</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+      <div id="no-orders" class="no-orders-msg">
+        <span class="no-icon">📋</span>
+        No orders yet. They'll appear here instantly once customers place orders.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   PRIMOS AMERICAN PIZZA — FULL APPLICATION
+================================================================ */
+
+// ── DATA ─────────────────────────────────────────────────────────
+const MENU_DATA = {
+  pizza: [
+    { id:'pz1', name:'The Inferno', emoji:'🍕',
+      desc:'Ghost pepper sauce, triple mozzarella, jalapeños, chorizo, chili oil drizzle',
+      prices:{ S:9.99, M:14.99, L:19.99 } },
+    { id:'pz2', name:'Primos Classic', emoji:'🍕',
+      desc:'San Marzano tomato, buffalo mozzarella, fresh basil, extra-virgin olive oil',
+      prices:{ S:8.99, M:12.99, L:17.99 } },
+    { id:'pz3', name:'BBQ Smokehouse', emoji:'🍕',
+      desc:'Hickory BBQ base, slow-smoked brisket, caramelized onion, aged cheddar, pickles',
+      prices:{ S:10.99, M:15.99, L:20.99 } },
+    { id:'pz4', name:'The Ember', emoji:'🍕',
+      desc:'Roasted garlic cream, wilted spinach, artichoke hearts, sun-dried tomato, feta',
+      prices:{ S:9.49, M:13.99, L:18.49 } },
+    { id:'pz5', name:'Meat Volcano', emoji:'🍕',
+      desc:'Pepperoni, Italian sausage, meatballs, streaky bacon, spiced beef — fully loaded',
+      prices:{ S:11.99, M:16.99, L:22.99 } },
+    { id:'pz6', name:'Truffle Royale', emoji:'🍕',
+      desc:'Black truffle cream, wild forest mushrooms, gruyère, fresh thyme, baby arugula',
+      prices:{ S:13.99, M:19.99, L:26.99 } },
+  ],
+  drinks: [
+    { id:'dr1', name:'Fire Lemonade', emoji:'🍋',
+      desc:'Fresh-squeezed lemon, cayenne honey syrup, sparkling water, chili salt rim',
+      prices:{ S:3.49, M:4.49, L:5.49 } },
+    { id:'dr2', name:'Craft Cola', emoji:'🥤',
+      desc:'House-made cola: vanilla, spices, dark caramel. No artificial sweeteners.',
+      prices:{ S:2.99, M:3.99, L:4.99 } },
+    { id:'dr3', name:'Ember Shake', emoji:'🥛',
+      desc:'Smoked vanilla bean milkshake with cinnamon, topped with toasted marshmallow',
+      prices:{ S:5.99, M:7.49, L:8.99 } },
+    { id:'dr4', name:'Agua Fresca', emoji:'🫙',
+      desc:'Watermelon, lime, fresh mint, tajín rim. Refreshing with a kick.',
+      prices:{ S:3.49, M:4.49, L:5.49 } },
+    { id:'dr5', name:'Black Iced Coffee', emoji:'☕',
+      desc:'Cold brew concentrate over ice, lightly sweetened with brown sugar',
+      prices:{ S:3.99, M:4.99, L:5.99 } },
+  ],
+  sides: [
+    { id:'sd1', name:'Volcano Fries', emoji:'🍟',
+      desc:'Crispy hand-cut fries tossed in our signature fire spice, served with smoky aioli',
+      prices:{ S:4.99, M:6.99, L:8.99 } },
+    { id:'sd2', name:'Garlic Knots (6)', emoji:'🥖',
+      desc:'Pillowy knots baked with roasted garlic butter, rosemary, parm, marinara dip',
+      prices:{ S:4.49, M:6.49, L:8.49 } },
+    { id:'sd3', name:'Wings of Fire', emoji:'🍗',
+      desc:'8 crispy wings tossed in ghost pepper sauce. Not for the faint-hearted. Bleu cheese included.',
+      prices:{ S:8.99, M:12.99, L:17.99 } },
+    { id:'sd4', name:'Caesar Salad', emoji:'🥗',
+      desc:'Romaine hearts, house Caesar, parmigiano crisps, focaccia croutons, lemon zest',
+      prices:{ S:5.99, M:7.99, L:9.99 } },
+    { id:'sd5', name:'Onion Rings', emoji:'🧅',
+      desc:'Beer-battered thick-cut rings, crispy golden, served with sriracha honey',
+      prices:{ S:4.49, M:6.49, L:8.49 } },
+  ],
+  addons: [
+    { id:'ao1', name:'Extra Mozzarella', emoji:'🧀',
+      desc:'A generous extra layer of hand-pulled fresh mozzarella on any item',
+      prices:{ S:1.99, M:2.99, L:3.99 } },
+    { id:'ao2', name:'Double Pepperoni', emoji:'🍖',
+      desc:'Double the premium aged pepperoni — for when one layer just won\'t do',
+      prices:{ S:2.49, M:3.49, L:4.49 } },
+    { id:'ao3', name:'Dipping Sauce', emoji:'🫙',
+      desc:'Choose: Ranch, Garlic Butter, Marinara, or Honey Sriracha',
+      prices:{ S:0.99, M:1.49, L:1.99 } },
+    { id:'ao4', name:'Fire Boost', emoji:'🌶️',
+      desc:'Chef\'s proprietary fire blend — adds significant, complex heat to any item',
+      prices:{ S:0.49, M:0.99, L:1.49 } },
+    { id:'ao5', name:'Truffle Oil Drizzle', emoji:'✨',
+      desc:'Premium black truffle oil finish — elevates any pizza to the next level',
+      prices:{ S:1.99, M:2.99, L:3.99 } },
+  ]
+};
+
+const CAT_META = [
+  { id:'pizza',  label:'🍕 Pizza' },
+  { id:'drinks', label:'🥤 Drinks' },
+  { id:'sides',  label:'🍟 Sides' },
+  { id:'addons', label:'➕ Add-ons' },
+];
+
+// ── STATE ────────────────────────────────────────────────────────
+let cart = [];
+let selectedSizes = {};
+let activeCategory = 'pizza';
+let selectedPayment = 'cod';
+let orders = [];
+let orderCounter = 1000;
+let cartOpen = false;
+let mobileMenuOpen = false;
+
+// ── FIRE CANVAS ──────────────────────────────────────────────────
+function initFireCanvas() {
+  const canvas = document.getElementById('fire-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() { this.reset(true); }
+    reset(init = false) {
+      this.x = Math.random() * W;
+      this.y = init ? Math.random() * H : H + 20;
+      this.vx = (Math.random() - 0.5) * 0.7;
+      this.vy = -(Math.random() * 2.2 + 0.8);
+      this.life = init ? Math.random() : 1;
+      this.decay = Math.random() * 0.007 + 0.003;
+      this.size = Math.random() * 10 + 4;
+      this.isEmber = Math.random() < 0.3;
+    }
+    update() {
+      const wobble = Math.sin(Date.now() * 0.0012 + this.y * 0.008) * 0.35;
+      this.x += this.vx + wobble;
+      this.y += this.vy;
+      this.life -= this.decay;
+      if (this.life <= 0 || this.y < -30) this.reset();
+    }
+    draw(ctx) {
+      if (this.isEmber) {
+        const brightness = 150 + Math.floor(this.life * 80);
+        ctx.fillStyle = `rgba(255,${brightness},0,${this.life * 0.85})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        const g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 2.5);
+        g.addColorStop(0, `rgba(255,${130 + Math.floor(this.life * 90)},0,${this.life * 0.55})`);
+        g.addColorStop(0.5, `rgba(255,60,0,${this.life * 0.2})`);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  for (let i = 0; i < 130; i++) particles.push(new Particle());
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(ctx); });
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+// Hero sparks
+function initSparks() {
+  const canvas = document.getElementById('spark-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', () => setTimeout(resize, 100));
+
+  const sparks = Array.from({ length: 80 }, () => ({
+    x: Math.random() * (W || 800),
+    y: (H || 600) + Math.random() * 50,
+    vx: (Math.random() - 0.5) * 1.2,
+    vy: -(Math.random() * 1.8 + 0.6),
+    life: Math.random(),
+    decay: Math.random() * 0.006 + 0.002,
+    size: Math.random() * 2.2 + 0.4,
+  }));
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    sparks.forEach(s => {
+      const brightness = 160 + Math.floor(s.life * 70);
+      ctx.fillStyle = `rgba(255,${brightness},0,${s.life * 0.75})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+      ctx.fill();
+      s.x += s.vx;
+      s.y += s.vy;
+      s.life -= s.decay;
+      if (s.life <= 0 || s.y < -10) {
+        s.x = Math.random() * W;
+        s.y = H + 5;
+        s.life = 1;
+      }
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+// ── NAV ──────────────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', scrollY > 60);
+});
+
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleMobileMenu() {
+  mobileMenuOpen = !mobileMenuOpen;
+  document.getElementById('mobile-menu').classList.toggle('open', mobileMenuOpen);
+}
+
+// ── MENU ─────────────────────────────────────────────────────────
+function buildCategoryBar() {
+  const bar = document.getElementById('cat-bar');
+  bar.innerHTML = '';
+  CAT_META.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn' + (cat.id === activeCategory ? ' active' : '');
+    btn.textContent = cat.label;
+    btn.dataset.id = cat.id;
+    btn.onclick = () => { activeCategory = cat.id; buildCategoryBar(); renderMenuGrid(); };
+    bar.appendChild(btn);
+  });
+}
+
+function renderMenuGrid() {
+  const grid = document.getElementById('menu-grid');
+  const items = MENU_DATA[activeCategory];
+  grid.innerHTML = '';
+
+  items.forEach((item, idx) => {
+    if (!selectedSizes[item.id]) selectedSizes[item.id] = 'M';
+    const sz = selectedSizes[item.id];
+    const price = item.prices[sz];
+
+    const card = document.createElement('div');
+    card.className = 'menu-card';
+    card.style.animationDelay = (idx * 0.06) + 's';
+
+    card.innerHTML = `
+      <div class="menu-card-img">
+        <div class="menu-card-img-glow"></div>
+        ${item.emoji}
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">${item.name}</div>
+        <div class="menu-card-desc">${item.desc}</div>
+        <div class="size-picker">
+          ${Object.entries(item.prices).map(([s, p]) => `
+            <button class="size-btn${sz === s ? ' selected' : ''}"
+              onclick="selectSize('${item.id}','${s}')">
+              ${s} &nbsp; $${p.toFixed(2)}
+            </button>
+          `).join('')}
+        </div>
+        <button class="add-to-cart-btn" id="atc-${item.id}"
+          onclick="addToCart('${item.id}')">
+          + Add to Order &nbsp;·&nbsp; $${price.toFixed(2)}
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+
+    // Entrance animation
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    setTimeout(() => {
+      card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    }, idx * 60 + 50);
+  });
+}
+
+function selectSize(itemId, size) {
+  selectedSizes[itemId] = size;
+  // Re-render only that card's size buttons & price
+  const item = Object.values(MENU_DATA).flat().find(i => i.id === itemId);
+  if (!item) return;
+  const card = document.getElementById('atc-' + itemId);
+  if (card) {
+    card.innerHTML = `+ Add to Order &nbsp;·&nbsp; $${item.prices[size].toFixed(2)}`;
+    card.classList.remove('added');
+  }
+  const sizePicker = card?.closest('.menu-card-body')?.querySelector('.size-picker');
+  if (sizePicker) {
+    sizePicker.querySelectorAll('.size-btn').forEach(btn => {
+      btn.classList.toggle('selected', btn.textContent.trim().startsWith(size));
+    });
+  }
+}
+
+// ── CART LOGIC ───────────────────────────────────────────────────
+function addToCart(itemId) {
+  const item = Object.values(MENU_DATA).flat().find(i => i.id === itemId);
+  if (!item) return;
+  const size = selectedSizes[itemId] || 'M';
+  const price = item.prices[size];
+  const key = `${itemId}_${size}`;
+  const existing = cart.find(c => c.key === key);
+
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ key, id: itemId, name: item.name, emoji: item.emoji, size, price, qty: 1 });
+  }
+
+  updateCartUI();
+  showToast(`${item.emoji}`, `${item.name} (${size}) added!`);
+
+  // Button feedback
+  const btn = document.getElementById('atc-' + itemId);
+  if (btn) {
+    const prev = btn.innerHTML;
+    btn.innerHTML = '✓ Added!';
+    btn.classList.add('added');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => {
+      btn.innerHTML = `+ Add to Order &nbsp;·&nbsp; $${price.toFixed(2)}`;
+      btn.classList.remove('added');
+    }, 1400);
+  }
+}
+
+function changeQty(key, delta) {
+  const idx = cart.findIndex(c => c.key === key);
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCartUI();
+}
+
+function removeCartItem(key) {
+  cart = cart.filter(c => c.key !== key);
+  updateCartUI();
+}
+
+function cartTotal() {
+  return cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+}
+
+function cartCount() {
+  return cart.reduce((sum, c) => sum + c.qty, 0);
+}
+
+function updateCartUI() {
+  const count = cartCount();
+  const total = cartTotal();
+
+  // Count badge
+  const cc = document.getElementById('cart-count');
+  cc.textContent = count;
+  cc.classList.toggle('visible', count > 0);
+
+  // Head count
+  document.getElementById('cart-head-count').textContent =
+    count === 0 ? '0 items' : `${count} item${count > 1 ? 's' : ''}`;
+
+  // Total
+  document.getElementById('cart-total').textContent = '$' + total.toFixed(2);
+
+  // Foot
+  document.getElementById('cart-foot').style.display = cart.length ? 'block' : 'none';
+
+  // Items list
+  const body = document.getElementById('cart-body');
+  if (!cart.length) {
+    body.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <div class="cart-empty-label">Your cart is empty</div>
+        <div class="cart-empty-hint">Add some fire to get started!</div>
+      </div>`;
+    return;
+  }
+
+  body.innerHTML = cart.map(item => `
+    <div class="cart-item" id="ci-${item.key.replace('_','-')}">
+      <div class="ci-emoji">${item.emoji}</div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-meta">Size: ${item.size} &nbsp;·&nbsp; $${item.price.toFixed(2)} each</div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-price">$${(item.price * item.qty).toFixed(2)}</div>
+        <div class="qty-row">
+          <button class="qty-btn" onclick="changeQty('${item.key}',-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.key}',1)">+</button>
+          <button class="remove-btn" onclick="removeCartItem('${item.key}')" title="Remove">✕</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCart(open) {
+  cartOpen = (open === undefined) ? !cartOpen : !!open;
+  document.getElementById('cart-panel').classList.toggle('open', cartOpen);
+  document.getElementById('cart-overlay').classList.toggle('open', cartOpen);
+}
+
+// ── CHECKOUT ─────────────────────────────────────────────────────
+function openCheckout() {
+  if (!cart.length) { showToast('🛒', 'Your cart is empty!'); return; }
+  toggleCart(false);
+  buildOrderSummary();
+  document.getElementById('checkout-modal').classList.add('open');
+  document.getElementById('checkout-modal').scrollTop = 0;
+}
+
+function closeCheckout() {
+  document.getElementById('checkout-modal').classList.remove('open');
+}
+
+function selectPayment(type) {
+  selectedPayment = type;
+  document.getElementById('pay-cod').classList.toggle('active', type === 'cod');
+  document.getElementById('pay-card').classList.toggle('active', type === 'card');
+  if (type === 'card') {
+    showToast('💳', 'Online payment coming soon! Using Cash on Delivery.');
+    selectedPayment = 'cod';
+    document.getElementById('pay-cod').classList.add('active');
+    document.getElementById('pay-card').classList.remove('active');
+  }
+}
+
+function buildOrderSummary() {
+  const container = document.getElementById('osb-items');
+  const total = cartTotal();
+  const delivery = total >= 25 ? 0 : 2.50;
+  container.innerHTML = cart.map(i => `
+    <div class="osb-row">
+      <span class="osb-label">${i.emoji} ${i.name} (${i.size}) ×${i.qty}</span>
+      <span class="osb-val">$${(i.price * i.qty).toFixed(2)}</span>
+    </div>
+  `).join('') + `
+    <div class="osb-row">
+      <span class="osb-label">Delivery</span>
+      <span class="osb-val" style="color:${delivery === 0 ? '#5ecf5e' : ''}">
+        ${delivery === 0 ? 'FREE 🔥' : '$' + delivery.toFixed(2)}
+      </span>
+    </div>
+    <div class="osb-row">
+      <span class="osb-label">Total</span>
+      <span class="osb-val">$${(total + delivery).toFixed(2)}</span>
+    </div>
+  `;
+}
+
+function validateForm() {
+  let valid = true;
+  const fields = [
+    { id:'f-name', label:'Full name' },
+    { id:'f-phone', label:'Phone number' },
+    { id:'f-street', label:'Street address' },
+    { id:'f-city', label:'City / district' },
+  ];
+  fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    const empty = !el.value.trim();
+    el.classList.toggle('err', empty);
+    if (empty) { valid = false; }
+  });
+  if (!valid) showToast('⚠️', 'Please fill all required fields');
+  return valid;
+}
+
+function placeOrder() {
+  if (!validateForm()) return;
+
+  const total = cartTotal();
+  const delivery = total >= 25 ? 0 : 2.50;
+  const order = {
+    id: ++orderCounter,
+    name: document.getElementById('f-name').value.trim(),
+    phone: document.getElementById('f-phone').value.trim(),
+    address: [
+      document.getElementById('f-street').value.trim(),
+      document.getElementById('f-apt').value.trim(),
+      document.getElementById('f-city').value.trim(),
+    ].filter(Boolean).join(', '),
+    notes: document.getElementById('f-notes').value.trim(),
+    payment: selectedPayment === 'cod' ? 'Cash on Delivery' : 'Online',
+    items: cart.map(c => ({ ...c })),
+    subtotal: total,
+    delivery,
+    total: total + delivery,
+    status: 'Confirmed',
+    time: new Date(),
+    isNew: true,
+  };
+
+  orders.unshift(order);
+
+  // Clear cart and form
+  cart = [];
+  ['f-name','f-phone','f-street','f-apt','f-city','f-notes'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  updateCartUI();
+  closeCheckout();
+
+  // Show success
+  document.getElementById('success-id').textContent = `Order #${order.id}`;
+  document.getElementById('success-screen').classList.add('open');
+
+  // If admin is open, refresh
+  if (document.getElementById('admin-panel').classList.contains('open')) {
+    renderAdminOrders();
+  }
+}
+
+function closeSuccess() {
+  document.getElementById('success-screen').classList.remove('open');
+  goTo('menu');
+}
+
+// ── ADMIN ────────────────────────────────────────────────────────
+function openAdmin() {
+  document.getElementById('admin-panel').classList.add('open');
+  renderAdminOrders();
+}
+
+function closeAdmin() {
+  document.getElementById('admin-panel').classList.remove('open');
+}
+
+function setOrderStatus(orderId, status) {
+  const order = orders.find(o => o.id === orderId);
+  if (order) { order.status = status; renderAdminOrders(); }
+}
+
+function renderAdminOrders() {
+  const total = orders.reduce((s, o) => s + o.total, 0);
+  const avg = orders.length ? total / orders.length : 0;
+  const active = orders.filter(o => o.status === 'Confirmed' || o.status === 'Preparing').length;
+
+  document.getElementById('admin-stats').innerHTML = `
+    <div class="admin-stat">
+      <div class="admin-stat-num">${orders.length}</div>
+      <div class="admin-stat-lbl">Total Orders</div>
+    </div>
+    <div class="admin-stat">
+      <div class="admin-stat-num">$${total.toFixed(0)}</div>
+      <div class="admin-stat-lbl">Revenue</div>
+    </div>
+    <div class="admin-stat">
+      <div class="admin-stat-num">$${avg.toFixed(0)}</div>
+      <div class="admin-stat-lbl">Avg Order</div>
+    </div>
+    <div class="admin-stat">
+      <div class="admin-stat-num">${active}</div>
+      <div class="admin-stat-lbl">Active Orders</div>
+    </div>
+  `;
+
+  const noOrders = document.getElementById('no-orders');
+  const tbody = document.getElementById('orders-body');
+
+  if (!orders.length) {
+    noOrders.style.display = 'block';
+    tbody.innerHTML = '';
+    return;
+  }
+  noOrders.style.display = 'none';
+
+  tbody.innerHTML = orders.map((o, i) => {
+    const statusClass = o.status === 'Delivered' ? 'delivered' : o.status === 'Preparing' ? 'preparing' : '';
+    const itemsHtml = o.items.map(it =>
+      `<div style="font-size:12px;color:var(--muted);line-height:1.6">${it.emoji} ${it.name} (${it.size}) ×${it.qty}</div>`
+    ).join('');
+    const rowClass = (o.isNew && i === 0) ? 'new-order-row' : '';
+    return `
+      <tr class="${rowClass}">
+        <td><div class="order-num">#${o.id}</div></td>
+        <td>
+          <div style="font-weight:500;font-size:14px">${o.name}</div>
+        </td>
+        <td>
+          <div style="color:var(--fire3);font-size:13px">${o.phone}</div>
+          <div style="color:var(--muted);font-size:12px;margin-top:3px;max-width:180px">${o.address}</div>
+          ${o.notes ? `<div style="color:rgba(255,140,0,0.5);font-size:11px;margin-top:3px;font-style:italic">📝 ${o.notes}</div>` : ''}
+        </td>
+        <td>${itemsHtml}</td>
+        <td>
+          <div style="font-family:var(--font-head);font-size:20px;color:var(--fire3)">$${o.total.toFixed(2)}</div>
+          <div style="font-size:11px;color:var(--muted);">${o.payment}</div>
+        </td>
+        <td><div style="font-size:11px;color:var(--muted)">${o.payment}</div></td>
+        <td>
+          <select class="status-select" onchange="setOrderStatus(${o.id}, this.value)">
+            ${['Confirmed','Preparing','On the Way','Delivered'].map(s =>
+              `<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`
+            ).join('')}
+          </select>
+        </td>
+        <td style="white-space:nowrap;font-size:12px;color:var(--muted)">${o.time.toLocaleTimeString()}<br>${o.time.toLocaleDateString()}</td>
+      </tr>
+    `;
+  }).join('');
+
+  // Clear new flag after animation
+  setTimeout(() => orders.forEach(o => o.isNew = false), 2200);
+}
+
+// ── TOAST ────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(icon, msg) {
+  document.getElementById('toast').querySelector('.toast-icon').textContent = icon;
+  document.getElementById('toast-msg').textContent = msg;
+  const t = document.getElementById('toast');
+  t.classList.remove('show');
+  void t.offsetWidth; // reflow
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── INIT ─────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  initFireCanvas();
+  initSparks();
+  buildCategoryBar();
+  renderMenuGrid();
+  updateCartUI();
+
+  // Hide loader after 2s
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.classList.add('fade-out');
+    setTimeout(() => loader.style.display = 'none', 650);
+  }, 2000);
+
+  // Smooth scroll active nav
+  const sections = ['hero','about','menu'];
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        sections.forEach(s => {
+          const nl = document.getElementById('nl-' + s);
+          if (nl) nl.classList.toggle('active', s === e.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.35 });
+  sections.forEach(s => {
+    const el = document.getElementById(s);
+    if (el) observer.observe(el);
+  });
+
+  // Close mobile menu on outside click
+  document.addEventListener('click', e => {
+    if (mobileMenuOpen && !e.target.closest('#mobile-menu') && !e.target.closest('#hamburger')) {
+      mobileMenuOpen = false;
+      document.getElementById('mobile-menu').classList.remove('open');
+    }
+  });
+});
+</script>
+</body>
+</html>
